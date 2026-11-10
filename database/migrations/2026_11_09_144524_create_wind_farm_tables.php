@@ -62,7 +62,6 @@ return new class extends Migration {
         Schema::dropIfExists('alerts');
         Schema::dropIfExists('actions');
         Schema::dropIfExists('turbine_caches');
-        Schema::dropIfExists('personal_access_tokens');
         Schema::dropIfExists('users');
     }
 };
