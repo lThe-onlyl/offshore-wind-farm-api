@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: '',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->redirectGuestsTo(fn() => null);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (Throwable $e, Request $request) {
@@ -35,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     $type = 'unauthorized';
                     $title = 'Unauthorized';
                     $detail = 'Authorization required';
-                } elseif ($e instanceof AuthorizationException) {
+                } elseif ($e instanceof AuthorizationException || $e instanceof AccessDeniedHttpException) {
                     $status = 403;
                     $type = 'forbidden';
                     $title = 'Forbidden';

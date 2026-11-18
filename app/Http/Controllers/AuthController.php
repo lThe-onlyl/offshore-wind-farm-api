@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +19,7 @@ class AuthController extends Controller
 
         $user = User::where('username', $request->username)->first();
 
-        if (!$user | !Hash::check($request->password, $user->password)) {
+        if (!$user || !Hash::check($request->password, $user->password)) {
             throw new AuthenticationException();
         }
 
@@ -33,7 +34,7 @@ class AuthController extends Controller
     public function assignRole(Request $request)
     {
         if ($request->user()->role !== 'admin') {
-            abort(403, 'Insufficient privileges');
+            throw new AuthorizationException();
         }
 
         $request->validate([

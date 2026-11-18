@@ -47,12 +47,13 @@ return new class extends Migration {
         Schema::create('logs', function (Blueprint $table) {
             $table->id();
             $table->integer('turbine_id');
-            $table->timestamp('timestamp');
+            $table->timestamp('timestamp')->nullable();
             $table->string('level');
             $table->text('message');
+            $table->char('message_hash', 64);
             $table->timestamps();
 
-            $table->unique(['turbine_id', 'timestamp', 'message'], 'log_unique_idx');
+            $table->unique(['turbine_id', 'timestamp', 'message_hash'], 'log_unique_idx');
         });
     }
 
